@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Connect · Vavuniya</title>
+<script>function theme(t){document.documentElement.dataset.theme=t;localStorage.theme=t}theme(localStorage.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))</script>
+<link rel="stylesheet" href="/static/style.css">
+{% macro token() %}<input type="hidden" name="csrf" value="{{session.token}}">{% endmacro %}
+<body><header><div class="wrap bar"><a class="brand" href="/"><b>✦</b> Campus Connect</a>
+{% if g.user %}<nav>{% for key,label in [('home','Overview')]+(kinds.items()|list)+[('mine','My space')] %}<a class="{{'active' if page==key}}" href="/{{key if key!='home'}}">{{label}}</a>{% endfor %}</nav>{% endif %}
+<div class="tools"><button title="Switch theme" aria-label="Switch theme" class="soft" onclick="theme(localStorage.theme=='dark'?'light':'dark')">Theme</button>
+{% if g.user %}<form action="/logout" method="post">{{token()}}<button class="soft">Sign out</button></form>{% endif %}</div></div></header>
+<main class="wrap">{% for m in get_flashed_messages() %}<p class="notice" role="status">{{m}}</p>{% endfor %}
+{% block content %}{% endblock %}</main></body></html>

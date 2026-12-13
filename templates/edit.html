@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<form method="post" class="panel stack narrow">{{token()}}<small>{{kinds[kind]}}</small><h2>{{'Edit details' if r else 'Create a new '+{'news':'notice','groups':'study group','events':'event'}[kind]}}</h2>
+{% for key,label in [('title','Title'),('place','Publisher' if kind=='news' else 'Location')] %}<label>{{label}}<input name="{{key}}" maxlength="80" required value="{{request.form.get(key,r[key] if r else '')}}"></label>{% endfor %}
+<label>Description<textarea name="body" rows="5" maxlength="2000" required>{{request.form.get('body',r.body if r else '')}}</textarea></label>
+{% if kind=='events' %}<label>Start time (Sri Lanka)<input type="datetime-local" name="starts" required value="{{request.form.get('starts',r.starts if r else '')}}"></label>{% endif %}
+{% if kind!='news' %}<label>Capacity<input type="number" name="cap" min="1" max="10000" required value="{{request.form.get('cap',r.cap if r else 20)}}"></label>{% endif %}
+<button>Save changes</button><a href="/{{kind}}">Cancel</a></form>{% endblock %}

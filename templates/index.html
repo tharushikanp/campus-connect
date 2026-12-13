@@ -1,0 +1,29 @@
+{% extends 'base.html' %}{% block content %}
+{% if r %}
+<article class="panel narrow stack"><a href="/{{page}}">← {{kinds[page]}}</a>
+<small>{{r.place}} · {{r.name}}</small><h1>{{r.title}}</h1>
+{% if r.starts %}<strong>{{date(r.starts).strftime('%A, %d %B %Y · %I:%M %p')}} IST</strong>{% endif %}
+<div class="body">{{r.body}}</div>
+{% if r.cap %}<progress max="{{r.cap}}" value="{{r.total}}"></progress>{{r.total}} of {{r.cap}} places taken
+{% if r.starts and r.starts<=stamp %} · Closed
+{% elif page=='groups' and r.owner==g.user.id %} · You own this group
+{% else %}<form method="post" action="/item/{{r.id}}/{{'leave' if r.mine else 'join'}}">{{token()}}
+<button {{'disabled' if not r.mine and r.total>=r.cap}}>{{('Leave group' if page=='groups' else 'Cancel registration') if r.mine else ('Full' if r.total>=r.cap else ('Join group' if page=='groups' else 'Register now'))}}</button></form>{% endif %}{% endif %}
+{% if manages(r) %}<div class="bar"><a href="/edit/{{r.id}}">Edit details</a><form method="post" action="/item/{{r.id}}/delete" onsubmit="return confirm('Permanently delete this item and all related records?')">{{token()}}<button class="soft">Delete</button></form></div>
+{% if r.cap %}<details><summary>Participant list ({{r.total}})</summary>{% for u in people %}<p>{{u.name}} · {{u.email}}</p>{% endfor %}</details>{% endif %}{% endif %}
+{% if page=='groups' and (r.mine or manages(r)) %}<h2>Group discussion</h2><form method="post" class="stack" action="/item/{{r.id}}/post">{{token()}}<textarea name="message" aria-label="Message" placeholder="Share a question or resource…" maxlength="1000" required></textarea><button>Post message</button></form>
+{% for p in posts %}<div class="notice"><strong>{{p.name}} · {{p.created}}</strong><div class="body">{{p.message}}</div></div>{% endfor %}{% endif %}</article>
+{% else %}
+{% if page=='home' %}<section class="hero"><small>{{today}}　 /　 {{'Admin' if g.user.admin else 'Student'}}</small><h1>Hello, {{g.user.name.split()[0]}}!</h1><p>What's happening at the University of Vavuniya?</p><a class="btn" href="/events">Explore events →</a></section>{% endif %}
+<div class="bar heading"><h2>{{kinds.get(page,'My space' if page=='mine' else 'Discover campus')}}</h2>
+{% if page in kinds and (page=='groups' or g.user.admin) %}<a class="btn" href="/new/{{page}}">＋ Create</a>{% endif %}
+<form class="tools"><input aria-label="Search" name="q" placeholder="Search by topic or place" value="{{q}}"><button>Search</button></form></div>
+{% for k,label in kinds.items() if page in ('home','mine',k) %}
+{% set items=rows|selectattr('kind','equalto',k)|list %}
+{% if page!=k %}<div class="bar"><h3>{{label}}</h3><a href="/{{k}}">View all →</a></div>{% endif %}
+<div class="grid">{% for x in (items[:3] if page=='home' and not q else items) %}
+<a href="/item/{{x.id}}" class="panel card"><div class="bar"><small class="pill c{{x.id%3}}">{{date(x.starts).strftime('%d %b · %H:%M') if x.starts else ('Study circle' if k=='groups' else 'Bulletin')}}</small><strong>{{'✓ Joined' if x.mine else '→'}}</strong></div>
+<h3>{{x.title}}</h3><p>{{x.place}}</p>
+{% if x.cap %}<progress value="{{x.total}}" max="{{x.cap}}"></progress><span>{{'Closed' if x.starts and x.starts<=stamp else (x.cap-x.total)|string+' places left'}}</span>{% else %}<span>{{x.body|truncate(95)}}</span>{% endif %}</a>
+{% else %}<p>No matching {{label|lower}}.</p>{% endfor %}</div>{% endfor %}
+{% endif %}{% endblock %}

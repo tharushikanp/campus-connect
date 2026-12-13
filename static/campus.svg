@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+<circle cx="286" cy="174" r="150" fill="#a69afa"/>
+<circle cx="375" cy="85" r="39" fill="#ffe3a9"/>
+<path fill="#8478df" d="M0 300Q180 105 480 196V300"/>
+<defs>
+<pattern id="windows" width="34" height="46" patternUnits="userSpaceOnUse"><rect x="6" y="6" width="17" height="28" rx="8" fill="#443c95"/></pattern>
+<g id="tree"><ellipse rx="19" ry="53" fill="#77dfbf"/><path stroke="#272267" stroke-width="4" d="M0 75V-23M0 4l12-16"/></g>
+</defs>
+<path fill="#f7ba9c" d="M80 173H429V293H80z"/><path fill="url(#windows)" d="M84 182H425V285H84z"/>
+<path fill="#fff2d9" d="M176 135H333V293H176z"/>
+<path fill="#372b82" d="M155 141L254 73L351 141ZM65 181l22-25h89v25M333 156h88l22 25H333"/>
+<path fill="#fe987b" d="M254 75V23l49 13-49 16"/>
+<circle cx="254" cy="117" r="13" fill="#ffdb93"/>
+<path stroke="#413783" stroke-width="3" fill="none" d="M254 108v9l7 4"/>
+<path fill="#5145aa" d="M227 290v-73a27 27 0 0154 0v73"/>
+<path stroke="#eba78f" stroke-width="13" d="M197 160v125m115 0V160"/>
+<use href="#tree" x="84" y="224"/><use href="#tree" x="404" y="227"/><use href="#tree" x="451" y="199"/>
+<path fill="#302962" d="M25 300q55-67 141-14h155q84-39 159-25v39"/>
+</svg>

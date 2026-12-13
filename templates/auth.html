@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<section class="login"><div class="hero"><small>UNIVERSITY OF VAVUNIYA</small><h1>Find your people.<br>Make plans.</h1><p>Events, study circles and campus news in one place.</p></div>
+<form method="post" class="panel stack">{{token()}}<small>COMMUNITY PORTAL</small>
+<h2>{{'Create your account' if signup else 'Welcome back'}}</h2>
+{% if signup %}<label>Full name<input required name="name" maxlength="50"></label>{% endif %}
+<label>Email address<input type="email" name="email" required></label><label>Password<input type="password" name="password" minlength="8" maxlength="128" placeholder="At least 8 characters" required></label>
+<button>{{'Create account' if signup else 'Sign in'}} →</button>
+<a href="{{'/login' if signup else '/signup'}}">{{'Back to sign in' if signup else 'New here? Create an account'}}</a>
+{% if not signup %}<details><summary>Try a demo account</summary>
+{% for role,email,pw in [('Student','student','CampusDemo!26'),('Admin','admin','OfficeDemo!26')] %}<button type="button" class="soft" onclick="this.form.email.value='{{email}}@campus.test';this.form.password.value='{{pw}}'">{{role}}</button> {% endfor %}</details>{% endif %}</form></section>
+{% endblock %}
