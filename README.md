@@ -6,7 +6,7 @@ Campus Connect is an independent academic project inspired by the University of 
 
 [Quick start](#quick-start) · [Demo accounts](#demo-accounts) · [Architecture](#architecture) · [Registration workflow](#registration-workflow) · [Database design](#database-design) · [Testing](#testing)
 
-![Campus Connect desktop dashboard in light mode showing upcoming events and seat availability](docs/desktop.png)
+![Campus Connect desktop dashboard in light mode showing upcoming events and seat availability]
 
 <details>
 <summary>View the mobile dashboard in dark mode</summary>
