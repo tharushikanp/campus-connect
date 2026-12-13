@@ -236,6 +236,7 @@ The five tests cover sign-up and login, permission checks and CSRF protection, g
 | [test_app.py](test_app.py) | Integration tests |
 | [start.bat](start.bat) | Windows setup and launch script |
 
-
+👩‍💻 Author
+Tharushika Perera GitHub: @tharushikanp
 
 
