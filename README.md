@@ -11,7 +11,7 @@ Campus Connect is an independent academic project inspired by the University of 
 <details>
 <summary>View the mobile dashboard in dark mode</summary>
 
-<img src="docs/mobile.png" width="320" alt="Mobile view with navigation, search and an event card in dark mode">
+
 
 </details>
 
