@@ -236,27 +236,6 @@ The five tests cover sign-up and login, permission checks and CSRF protection, g
 | [test_app.py](test_app.py) | Integration tests |
 | [start.bat](start.bat) | Windows setup and launch script |
 
-## Publishing on GitHub
 
-Create an empty repository named `campus-connect`. Replace `YOUR_USERNAME` with your GitHub username and run the following commands from the extracted project root.
 
-```bash
-git init
-git add .
-git status
-```
 
-Confirm that `instance/`, `.venv/` and any private data are absent from the staged files. Keep the `docs/` directory so the screenshots and design links work.
-
-```bash
-git commit -m "Build Campus Connect university community portal"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/campus-connect.git
-git push -u origin main
-```
-
-## Deployment considerations
-
-GitHub hosts the source and renders this README. The application needs a Python server with persistent storage. GitHub Pages cannot run Flask.
-
-Before public deployment, remove the demo account seeding and credential autofill buttons, replace demo credentials and signing keys, verify university identities, and configure HTTPS, secure cookies, login throttling, backups and a production WSGI server. Review roster visibility and message retention with the university before collecting real student data.
